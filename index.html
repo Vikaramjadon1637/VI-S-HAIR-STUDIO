@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VI'S HAIR STUDIO | Haute Coiffure Atelier</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@100;200;300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- ALL CSS STYLE ENGINE --- */
+        :root {
+            --canvas-dark: #030303;
+            --panel-backing: #08080a;
+            --gold-lux: #c8a66b;
+            --gold-shimmer: #ebd7b3;
+            --gold-shadow: #7e612f;
+            --text-pure: #ffffff;
+            --text-gray: #929297;
+            --text-dark: #3a3a3c;
+            --font-serif-luxury: 'Cormorant Garamond', Georgia, serif;
+            --font-sans-clean: 'Montserrat', sans-serif;
+            --cubic-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--canvas-dark);
+            color: var(--text-pure);
+            font-family: var(--font-sans-clean);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: var(--canvas-dark);
+        }
+
+        /* Navigation Header */
+        .atelier-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 1000;
+            background: rgba(3, 3, 3, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .nav-inner {
+            max-width: 1600px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo-type {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-logo-type .main-title {
+            font-family: var(--font-serif-luxury);
+            font-size: 2rem;
+            letter-spacing: 5px;
+            color: var(--text-pure);
+        }
+
+        .nav-logo-type .sub-title {
+            font-size: 0.55rem;
+            letter-spacing: 7px;
+            color: var(--gold-lux);
+            margin-top: 5px;
+        }
+
+        .nav-links-cluster {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-anchor {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-anchor:hover {
+            color: var(--gold-shimmer);
+        }
+
+        .reserve-btn-premium {
+            border: 1px solid var(--gold-lux);
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: var(--gold-lux);
+        }
+
+        .reserve-btn-premium:hover {
+            background: var(--gold-lux);
+            color: var(--canvas-dark);
+        }
+
+        /* Hero Layout */
+        .luxury-hero {
+            width: 100%;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 6% 60px 6%;
+            position: relative;
+        }
+
+        .hero-asymmetric-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .hero-left-editorial {
+            width: 55%;
+        }
+
+        .editorial-eyebrow {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--gold-lux);
+            margin-bottom: 20px;
+        }
+
+        .hero-masked-title {
+            font-family: var(--font-serif-luxury);
+            font-size: calc(3.5rem + 4vw);
+            font-weight: 300;
+            line-height: 0.9;
+            color: var(--text-pure);
+        }
+
+        .hero-submasked-title {
+            font-family: var(--font-serif-luxury);
+            font-size: calc(2rem + 2vw);
+            color: var(--gold-lux);
+            margin-top: 10px;
+        }
+
+        .hero-right-editorial {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .hero-manifesto {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+
+        .magnetic-gold-pill {
+            display: inline-block;
+            width: max-content;
+            padding: 18px 40px;
+            border-radius: 50px;
+            background: var(--gold-lux);
+            color: var(--canvas-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Metrics Grid */
+        .prestige-metrics-belt {
+            padding: 40px 6%;
+        }
+
+        .metrics-asymmetric-flex {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .metric-glass-tile {
+            flex: 1;
+            background: var(--panel-backing);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .tile-number {
+            font-family: var(--font-serif-luxury);
+            font-size: 3rem;
+            color: var(--gold-lux);
+        }
+
+        .tile-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        /* Creations Menu Section */
+        .editorial-services-canvas {
+            padding: 80px 6%;
+            background: #050507;
+        }
+
+        .canvas-header-block {
+            max-width: 1600px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+        }
+
+        .meta-tag-line {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold-lux);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .canvas-main-title {
+            font-family: var(--font-serif-luxury);
+            font-size: 3rem;
+            font-weight: 300;
+        }
+
+        .asymmetric-services-stream {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .asymmetric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.01);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .card-variant-right {
+            flex-direction: row-reverse;
+        }
+
+        .meta-data-frame {
+            width: 45%;
+        }
+
+        .frame-title {
+            font-family: var(--font-serif-luxury);
+            font-size: 2rem;
+            color: var(--text-pure);
+            margin-bottom: 15px;
+        }
+
+        .frame-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .frame-price {
+            font-family: var(--font-serif-luxury);
+            font-size: 1.4rem;
+            color: var(--gold-lux);
+            font-weight: bold;
+        }
+
+        .visual-data-frame {
+            width: 50%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #111;
+        }
+
+        .visual-data-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s var(--cubic-luxury);
+        }
+
+        .asymmetric-row:hover .visual-data-frame img {
+            transform: scale(1.05);
+        }
+
+        /* Image Gallery Section */
+        .luxury-gallery-vault {
+            padding: 80px 6%;
+            background: var(--canvas-dark);
+        }
+
+        .gallery-asymmetric-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background: var(--panel-backing);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .card-media-wrapper {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: #111;
+        }
+
+        .card-media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-editorial-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            padding: 5px;
+        }
+
+        .serial-tag {
+            font-family: var(--font-serif-luxury);
+            color: var(--gold-lux);
+        }
+
+        /* Booking Sanctuary */
+        .asymmetric-booking-universe {
+            padding: 80px 6%;
+            background: #050507;
+        }
+
+        .universe-grid-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+        }
+
+        .universe-sidebar-content {
+            width: 40%;
+        }
+
+        .universe-title {
+            font-family: var(--font-serif-luxury);
+            font-size: 3rem;
+            color: var(--gold-lux);
+            margin-bottom: 20px;
+        }
+
+        .universe-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+
+        .universe-form-machine {
+            width: 60%;
+            background: var(--panel-backing);
+            border: 1px solid var(--gold-lux);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .architectural-field {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .architectural-field label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-gray);
+        }
+
+        .architectural-field input,
+        .architectural-field select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .booking-submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold-lux);
+            color: var(--canvas-dark);
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Map Section */
+        .split-map-grid {
+            display: flex;
+            width: 100%;
+            background: #0a0a0c;
+        }
+
+        .map-text-panel {
+            width: 40%;
+            padding: 60px 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .map-iframe-wrapper {
+            width: 60%;
+            height: 450px;
+        }
+
+        .monochrome-filtered-map {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%) invert(90%);
+        }
+
+        /* Footer */
+        .atelier-editorial-footer {
+            background: #000;
+            padding: 60px 6% 30px 6%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-matrix-inner {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1600px;
+            margin: 0 auto 40px auto;
+            text-align: left;
+        }
+
+        .footer-signature-bar {
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 20px;
+        }
+
+        /* Floating WhatsApp Button */
+        .luxury-whatsapp-glass-trigger {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+
+            .hero-asymmetric-grid,
+            .asymmetric-row,
+            .universe-grid-inner,
+            .split-map-grid,
+            .footer-matrix-inner {
+                flex-direction: column;
+            }
+
+            .hero-left-editorial,
+            .hero-right-editorial,
+            .meta-data-frame,
+            .visual-data-frame,
+            .universe-sidebar-content,
+            .universe-form-machine,
+            .map-text-panel,
+            .map-iframe-wrapper {
+                width: 100%;
+            }
+
+            .nav-links-cluster {
+                display: none;
+            }
+
+            .metrics-asymmetric-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="atelier-nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo-type">
+                <span class="main-title">VI'S</span>
+                <span class="sub-title">HAUTE ATELIER</span>
+            </a>
+            <div class="nav-links-cluster">
+                <a href="#services" class="nav-anchor">Creations</a>
+                <a href="#gallery" class="nav-anchor">Gallery</a>
+                <a href="#booking" class="nav-anchor reserve-btn-premium">Secure Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="luxury-hero">
+        <div class="hero-asymmetric-grid">
+            <div class="hero-left-editorial">
+                <div class="editorial-eyebrow">Premium Salon Framework</div>
+                <h1 class="hero-masked-title">VI'S</h1>
+                <h2 class="hero-submasked-title">HAIR STUDIO</h2>
+            </div>
+            <div class="hero-right-editorial">
+                <p class="hero-manifesto">We architect organic hair design structure. A sensory sanctuary sculpted for
+                    premium lifestyle transformations.</p>
+                <a href="#booking" class="magnetic-gold-pill">Request Consultation</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="prestige-metrics-belt">
+        <div class="metrics-asymmetric-flex">
+            <div class="metric-glass-tile">
+                <div class="tile-number">150+</div>
+                <div class="tile-label">Google Five-Star Reviews</div>
+            </div>
+            <div class="metric-glass-tile">
+                <div class="tile-number">4.9★</div>
+                <div class="tile-label">Client Satisfaction Index</div>
+            </div>
+            <div class="metric-glass-tile">
+                <div class="tile-number">10+</div>
+                <div class="tile-label">Years of Advanced Artistry</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="editorial-services-canvas">
+        <div class="canvas-header-block">
+            <span class="meta-tag-line">Bespoke Structural Customizations</span>
+            <h3 class="canvas-main-title">The Master Menu</h3>
+        </div>
+
+        <div class="asymmetric-services-stream">
+            <div class="asymmetric-row card-variant-left">
+                <div class="meta-data-frame">
+                    <h4 class="frame-title">Precision Structural Cuts</h4>
+                    <p class="frame-text">An absolute structural evaluation mapping your specific facial symmetry.
+                        Includes organic deep conditioning therapy and custom blowout styling mechanics.</p>
+                    <div class="frame-price">From $90</div>
+                </div>
+                <div class="visual-data-frame">
+                    <img src="https://images.pexels.com/photos/3356226/pexels-photo-3356226.jpeg?auto=compress&cs=tinysrgb&w=800"
+                        alt="Precision Cutting Layout">
+                </div>
+            </div>
+
+            <div class="asymmetric-row card-variant-right">
+                <div class="meta-data-frame">
+                    <h4 class="frame-title">Artisanal Color & Balayage</h4>
+                    <p class="frame-text">Handpainted dimensional mapping vectors engineered to capture natural
+                        environmental lighting beautifully without damaging strand integrity.</p>
+                    <div class="frame-price">From $220</div>
+                </div>
+                <div class="visual-data-frame">
+                    <img src="https://images.pexels.com/photos/3993444/pexels-photo-3993444.jpeg?auto=compress&cs=tinysrgb&w=800"
+                        alt="Dimensional Painting Dynamics">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="luxury-gallery-vault">
+        <div class="canvas-header-block">
+            <span class="meta-tag-line">The Curation Archive</span>
+            <h3 class="canvas-main-title">The Lookbook Gallery</h3>
+        </div>
+
+        <div class="gallery-asymmetric-grid">
+            <div class="gallery-card">
+                <div class="card-media-wrapper">
+                    <img src="https://images.pexels.com/photos/3738339/pexels-photo-3738339.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="Signature Blonde Finish">
+                </div>
+                <div class="card-editorial-footer"><span>Blonde Vector Dynamics</span><span
+                        class="serial-tag">#A72</span></div>
+            </div>
+            <div class="gallery-card">
+                <div class="card-media-wrapper">
+                    <img src="https://images.pexels.com/photos/7052551/pexels-photo-7052551.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="Luxury Tone Textures">
+                </div>
+                <div class="card-editorial-footer"><span>Premium Tone Shimmers</span><span
+                        class="serial-tag">#B14</span></div>
+            </div>
+            <div class="gallery-card">
+                <div class="card-media-wrapper">
+                    <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="Editorial Smooth Finish">
+                </div>
+                <div class="card-editorial-footer"><span>Silk Texture Flow</span><span class="serial-tag">#C98</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="asymmetric-booking-universe">
+        <div class="universe-grid-inner">
+            <div class="universe-sidebar-content">
+                <h3 class="universe-title">Claim Session Space</h3>
+                <p class="universe-desc">Our booking pipeline routing matches current availability directly with your
+                    profile requirements.</p>
+            </div>
+            <div class="universe-form-machine">
+                <form id="direct-whatsapp-form">
+                    <div class="architectural-field">
+                        <label>Select Treatment System</label>
+                        <select id="user_service" required>
+                            <option value="Precision Cutting Layout ($90)">Precision Cutting Layout — $90</option>
+                            <option value="Artisanal Balayage Paint ($220)">Artisanal Balayage Paint — $220</option>
+                        </select>
+                    </div>
+                    <div class="architectural-field">
+                        <label>Preferred Date</label>
+                        <input type="date" id="user_date" required>
+                    </div>
+                    <div class="architectural-field">
+                        <label>Your Legal Moniker</label>
+                        <input type="text" id="user_name" placeholder="E.g., Jane Doe" required>
+                    </div>
+                    <button type="submit" class="booking-submit-btn">Transmit To WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="split-map-grid">
+        <div class="map-text-panel">
+            <span class="panel-eyebrow">Physical Base Coordinates</span>
+            <h3>The Flagship Studio</h3>
+            <p style="color:var(--text-gray); line-height:1.7; margin-bottom:20px;">60 Sip Ave, Jersey City, NJ
+                07306<br>United States</p>
+            <p style="font-size:0.9rem;">Secure Direct Line: <strong>+1 201-216-9838</strong></p>
+        </div>
+        <div class="map-iframe-wrapper">
+            <iframe
+                src="https://maps.google.com/maps?q=60%20Sip%20Ave,%20Jersey%20City,%20NJ%2007306&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                class="monochrome-filtered-map" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer class="atelier-editorial-footer">
+        <div class="footer-matrix-inner">
+            <div>
+                <h3 style="letter-spacing:3px; margin-bottom:10px;">VI'S HAIR STUDIO</h3>
+                <p style="color:var(--text-gray); font-size:0.85rem;">Sculpting pristine hair design architecture
+                    flawlessly.</p>
+            </div>
+            <div>
+                <p style="font-size:0.85rem; color:var(--text-gray);">Tuesday – Sunday [ 10:00 AM – 8:00 PM ]</p>
+                <p style="font-size:0.85rem; color:var(--text-dark); margin-top:5px;">Monday [ Closed / Restructuring ]
+                </p>
+            </div>
+        </div>
+        <div class="footer-signature-bar">
+            <span>© 2026 VI'S HAIR STUDIO. All rights reserved.</span>
+            <span>Premium Luxury Interface Framework.</span>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/12012169838?text=Hello%20Vi%27s%20Hair%20Studio%21%20I%20want%20to%20book%20an%20appointment."
+        class="luxury-whatsapp-glass-trigger" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.getElementById("direct-whatsapp-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const service = document.getElementById("user_service").value;
+            const date = document.getElementById("user_date").value;
+            const name = document.getElementById("user_name").value;
+
+            const textMessage = `Hello Vi's Hair Studio! 🌟%0A%0A*New Appointment Request*:%0A👤 *Client Name:* ${encodeURIComponent(name)}%0A💇‍♂️ *Service:* ${encodeURIComponent(service)}%0A📅 *Requested Date:* ${date}`;
+
+            window.open(`https://wa.me/12012169838?text=${textMessage}`, '_blank');
+        });
+    </script>
+</body>
+
+</html>
